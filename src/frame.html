@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src data:">
+<title>Fireworks &amp; Weather · Ferry Building</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#12222a;color:#fffcef;overflow:hidden;font:14px -apple-system,BlinkMacSystemFont,Arial,sans-serif;user-select:none}canvas{position:fixed;inset:0;width:100vw;height:100dvh;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}header,footer{position:fixed;left:0;right:0;display:flex;align-items:center;gap:12px;transition:opacity .36s;pointer-events:none;text-shadow:0 1px 6px #06181f80}
+header{top:0;justify-content:space-between;padding:3vh 3vw 5vh;background:linear-gradient(#071d2c83,transparent)}
+footer{bottom:0;flex-direction:column;padding:6vh 3vw 3vh;background:linear-gradient(transparent,#061821b8)}
+h1{font:normal clamp(24px,2.3vw,36px) Georgia,serif;letter-spacing:-.03em;margin:5px 0 0}small{font-size:10px;font-weight:650;letter-spacing:.19em;text-transform:uppercase;color:#ffebbc}
+nav,button,select{pointer-events:auto;font:inherit;color:inherit}nav{display:flex;gap:3px;align-items:center;background:#10252dd9;padding:4px;border:1px solid #e7f2fc32;border-radius:8px;backdrop-filter:blur(16px)}
+button,select{border:none;cursor:pointer;padding:7px 12px;border-radius:5px;background:transparent;min-height:38px}button:hover,select:hover,button:focus-visible{background:#ffffff22}option{color:#0b202c;background:#fff}
+#prev,#next{font-size:19px}#idx{font:12px ui-monospace,monospace;color:#f3d89e;padding-left:8px}#stop{font-weight:520;min-width:min(240px,47vw)}#hint{font-size:12px;letter-spacing:.015em;text-align:center}
+.hide header,.hide footer{opacity:0;pointer-events:none}.hide nav,.hide select,.hide button{pointer-events:none}#load{position:fixed;inset:0;background:#12222a;display:grid;place-items:center;text-align:center;padding:6vw}#load[hidden]{display:none}
+@media(max-width:680px){header{align-items:start}nav{font-size:12px}header nav{flex-direction:column;align-items:stretch}button,select{padding:6px 8px}#idx{font-size:10px}#hint{line-height:1.5;max-width:350px}small{font-size:9px}}
+
+:root{--gold:#ffdc9c}
+header{padding-top:max(17px,env(safe-area-inset-top),3vh)}
+nav{box-shadow:0 5px 23px #02122529;background:#091924db;border-radius:12px;border-color:#e0f3ff38}
+button{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+button[aria-pressed=true]{color:var(--gold);background:#ffdb9415}
+button[aria-pressed=true]::before{background:var(--gold);box-shadow:0 0 7px #ffdc9c88}
+button[aria-pressed]::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%}button[aria-pressed=false]::before{background:#78909e}
+footer{padding-bottom:max(14px,env(safe-area-inset-bottom),2.5vh);gap:9px}
+.dock{display:flex;gap:9px;align-items:center}#stop{min-width:158px;max-width:220px;padding-inline:7px}#hint{color:#fffc}
+.level{display:flex;align-items:center;gap:6px;padding-right:9px}
+output{font:12px ui-monospace,monospace;color:#e1edf4;text-align:right;min-width:31px}
+input[type=range]{width:78px;cursor:pointer;appearance:none;background:linear-gradient(90deg,var(--gold) var(--pct),#fff4 var(--pct)) center/100% 3px no-repeat;height:29px;margin:0}
+input[type=range]::-webkit-slider-thumb{appearance:none;background:#fff1d6;border-radius:100%;height:13px;width:13px;box-shadow:0 1px 2px #0005}
+#replay{font-size:20px;padding-inline:9px}
+#clear{color:#cbd9df}
+@media(max-width:995px){.dock{flex-direction:column;gap:7px}footer{gap:7px}#stop{min-width:188px}}
+@media(max-width:680px){.level{gap:4px;padding-right:3px}input[type=range]{width:clamp(44px,14vw,85px)}.dock nav{gap:1px}header{align-items:flex-start}header nav{flex-direction:row;flex-wrap:wrap;max-width:158px;justify-content:center}header select{width:100%;min-height:29px}header button{min-height:29px}
+header small{display:block;max-width:146px;line-height:1.5}header h1{font-size:22px}#hint{display:none}#stop{min-width:128px;max-width:43vw}#replay{padding:3px 7px}.level button{padding-inline:5px}output{display:none}button[aria-pressed]{gap:4px}#clear{padding-inline:4px}}
+@media(max-width:405px){#stop{max-width:42vw}#idx{display:none}button[aria-pressed]::before{display:none}#fireworks{padding-inline:5px}header h1{font-size:19px}}
+@media(max-height:530px) and (min-width:750px){#hint,header small{display:none}footer{padding-bottom:7px}.dock{flex-direction:row;transform:scale(.85)}.level input{width:59px}output{display:none}#idx{display:none}#stop{min-width:126px}header{padding-top:9px}}
+@media(max-width:360px){.level input{width:34px}#replay{padding-inline:2px}#clear{padding-inline:2px}header nav{max-width:135px}header h1{font-size:17px}}
+@media(max-height:460px) and (max-width:749px){.dock{flex-direction:row;transform:scale(.76)}#idx,#hint,header small{display:none}header{padding-top:5px}footer{padding-bottom:4px}.level input{width:38px}}
+@media(max-width:680px){header select{order:-1}header button{padding-inline:5px}header nav{max-width:162px}}@media(max-width:360px){header nav{max-width:146px}header button{padding-inline:3px}}
+@media(prefers-reduced-motion:reduce){header,footer{transition:none}}
+@media(max-width:680px) and (min-height:580px){#hint.route{display:block;font-size:11px;text-shadow:0 1px 3px #000}}
+@media(max-width:680px){header nav button{min-height:27px;font-size:12px;padding-block:4px}header nav{max-width:144px}}
+</style></head>
+<body><header><div><small>San Francisco · The Embarcadero</small><h1>Ferry Building</h1></div>
+<nav aria-label="Light and motion"><button id="inside" title="Visit the interior (I)">Inside</button><button id="club" title="Follow the route to SHACK15 with the right arrow">SHACK15</button><select id="light" aria-label="Time of day"><option value="night">Night</option><option value="world">Afternoon</option><option value="east">Morning</option><option value="low">Sunset</option></select><button id="pause">Pause</button><button id="hide">Hide</button></nav></header>
+<footer><div class="dock"><nav aria-label="Weather and fireworks">
+<button id="fireworks" aria-pressed="true" title="Toggle fireworks (F)">Fireworks</button>
+<button id="replay" aria-label="Restart fireworks from the tower view" title="Replay over the tower">↻</button>
+<div class="level"><button id="fogToggle" title="Toggle fog (G)" aria-pressed="false">Fog</button><input id="fog" aria-label="Fog density" type="range" min="0" max="100" value="0"><output for="fog" id="fogVal">0%</output></div>
+<div class="level"><button id="rainToggle" title="Toggle rain (R)" aria-pressed="false">Rain</button><input id="rain" aria-label="Rain intensity" type="range" min="0" max="100" value="0"><output for="rain" id="rainVal">0%</output></div>
+<button id="clear" title="Clear afternoon on the Embarcadero">Clear</button></nav><nav aria-label="Flight views"><button id="prev" aria-label="Previous view">←</button><span id="idx"></span><select id="stop" aria-label="View"></select><button id="next" aria-label="Next view">→</button></nav></div><div id="hint">Drag to look · WASD to fly · Q / E down and up · I inside · F fireworks · G fog · R rain · H hide</div></footer>
+<div id="load"><div><small>San Francisco Bay</small><h1 id="status">Building the waterfront…</h1></div></div>
+<script id="recipe" type="application/json">/*RECIPE*/</script>
+<script id="palm" type="application/wasm">/*WASM*/</script>
+<script>/*BUNDLE*/</script>
+<!-- /*NOTICES*/ -->
+</body></html>

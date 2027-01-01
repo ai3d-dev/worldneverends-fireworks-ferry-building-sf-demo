@@ -1,0 +1,15 @@
+{
+  "name": "worldneverends-fireworks-ferry-building-sf-demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "world": "node src/build-world.mjs",
+    "measure": "node scripts/measure.mjs",
+    "test": "node src/north-check.mjs && node src/soundroom-check.mjs"
+  },
+  "dependencies": { "three": "0.187.0" },
+  "devDependencies": { "vite": "8.4.4" }
+}
