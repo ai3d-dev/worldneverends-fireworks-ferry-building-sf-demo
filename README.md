@@ -4,6 +4,8 @@
 
 **[Launch the live demo](https://ai3d-dev.github.io/worldneverends-fireworks-ferry-building-sf-demo/)** · **[Watch fireworks and weather](media/fireworks-and-weather.mp4)** · **[Watch the interior walkthrough](media/interior-walkthrough.mp4)**
 
+Built with World Never Ends. Explore the recipe format, tools, and example worlds in the upstream repository. [World Never Ends on GitHub](https://github.com/ai3d-dev/worldneverends)
+
 [![Fireworks illuminate the Ferry Building clock tower and San Francisco Bay](media/fireworks.jpg)](https://ai3d-dev.github.io/worldneverends-fireworks-ferry-building-sf-demo/)
 
 Every surface you see in the player is generated. The stone courses, window frames, leaves, porcelain, wood grain, rain and reflected light come from geometry or shaders. **Zero imported meshes, image textures, baked lighting maps or sky images.** The pictures and videos here were captured from the running demo.
@@ -18,7 +20,7 @@ Every surface you see in the player is generated. The stone courses, window fram
 | The same geometry expanded into raw buffers per placement | **113,513,856 bytes** |
 | Reduction | **98.88%** |
 
-The measurement counts position, normal, index, vertex color and face-material buffers for each of the 20,426 placements. It uses a raw, non-instanced geometry baseline. The comparison is limited to the base recipe and its geometry, with no optimized GLB, player code, media or GPU memory in the baseline. Run `npm run measure` to reproduce it. [WNE Recipe Format](https://github.com/ai3d-dev/worldneverends) · [Download the assembled recipe](https://ai3d-dev.github.io/worldneverends-fireworks-ferry-building-sf-demo/recipe.json)
+The measurement counts position, normal, index, vertex color and face-material buffers for each of the 20,426 placements. It uses a raw, non-instanced geometry baseline. The comparison is limited to the base recipe and its geometry, with no optimized GLB, player code, media or GPU memory in the baseline. Run `npm run measure` to reproduce it. [Download the assembled recipe](https://ai3d-dev.github.io/worldneverends-fireworks-ferry-building-sf-demo/recipe.json)
 
 ## Fireworks, fog and rain
 
